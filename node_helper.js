@@ -14,7 +14,7 @@ const Log = require("logger");
 const NodeHelper = require("node_helper");
 const createWindowManager = require("./scripts/window-manager");
 
-const environ = {...process.env};
+const environ = { ...process.env };
 const SNAPSHOT_MIME_BY_EXT = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -30,7 +30,7 @@ const getSnapshotMimeType = function getSnapshotMimeType (filePath) {
   return SNAPSHOT_MIME_BY_EXT[ext] || "application/octet-stream";
 };
 
-const windowManager = createWindowManager({environ});
+const windowManager = createWindowManager({ environ });
 
 module.exports = NodeHelper.create({
   config: {},

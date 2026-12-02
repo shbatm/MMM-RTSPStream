@@ -102,7 +102,7 @@ Module.register("MMM-RTSPStream", {
       Object.keys(this.config)
         .filter((key) => key.startsWith("stream"))
         .forEach((key) => {
-          this.streams[key] = {playing: false, status: {message: "", level: "info"}};
+          this.streams[key] = { playing: false, status: { message: "", level: "info" } };
         });
     }
   },
@@ -429,7 +429,7 @@ Module.register("MMM-RTSPStream", {
     ) {
       const rect = surface.getBoundingClientRect();
       const offset = {};
-      const payload = {name: stream};
+      const payload = { name: stream };
       if (typeof this.config.moduleOffset === "object") {
         offset.left =
           "left" in this.config.moduleOffset
@@ -462,7 +462,7 @@ Module.register("MMM-RTSPStream", {
       vlcPayload.push(payload);
     } else if (webrtcActive) {
       // WebRTC (WHEP) playback path (server or remote browser)
-      const {whepUrl} = this.config[stream];
+      const { whepUrl } = this.config[stream];
       if (whepUrl && typeof WHEPClient !== "undefined") {
         surface.muted = this.config[stream].muted === true;
 
@@ -624,7 +624,7 @@ Module.register("MMM-RTSPStream", {
       });
 
       this.setWhepStatus(stream, "", "info");
-      session.whepMonitor = {intervalId: null, lastProgress: Date.now(), listeners: []};
+      session.whepMonitor = { intervalId: null, lastProgress: Date.now(), listeners: [] };
 
       const updateProgress = () => {
         session.whepMonitor.lastProgress = Date.now();

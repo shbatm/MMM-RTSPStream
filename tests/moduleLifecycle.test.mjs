@@ -5,8 +5,8 @@ import test from "node:test";
 import url from "node:url";
 import vm from "node:vm";
 
-const {describe, it} = test;
-const {fileURLToPath} = url;
+const { describe, it } = test;
+const { fileURLToPath } = url;
 
 const createSandbox = () => {
   const sandbox = {
@@ -57,16 +57,16 @@ const loadDefinition = () => {
   const sandbox = createSandbox();
 
   vm.createContext(sandbox);
-  vm.runInContext(code, sandbox, {filename: "MMM-RTSPStream.js"});
-  vm.runInContext(whepStatusCode, sandbox, {filename: "whep-status.js"});
+  vm.runInContext(code, sandbox, { filename: "MMM-RTSPStream.js" });
+  vm.runInContext(whepStatusCode, sandbox, { filename: "whep-status.js" });
   // Mirrors the Object.assign(this, window.MMMRTSPStreamWhepStatus) done in start().
   Object.assign(sandbox.definition, sandbox.MMMRTSPStreamWhepStatus);
 
-  return {definition: sandbox.definition, sandbox};
+  return { definition: sandbox.definition, sandbox };
 };
 
 const createInstance = (definition, options = {}) => {
-  const streamDefaults = {...definition.defaults.stream1};
+  const streamDefaults = { ...definition.defaults.stream1 };
   const streamConfigOverride = options.config?.stream1 ?? {};
   const config = {
     ...definition.defaults,
@@ -96,14 +96,14 @@ const createInstance = (definition, options = {}) => {
 
 describe("module lifecycle and UI helpers", () => {
   it("rotateStream wraps around and updates snapshot state", () => {
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const notifications = [];
     const snapshotCalls = [];
     const instance = createInstance(definition, {
       streams: {
-        stream1: {playing: false},
-        stream2: {playing: false},
-        stream3: {playing: false}
+        stream1: { playing: false },
+        stream2: { playing: false },
+        stream3: { playing: false }
       },
       props: {
         currentIndex: 2,
@@ -113,7 +113,7 @@ describe("module lifecycle and UI helpers", () => {
           snapshotCalls.push(stream);
         },
         sendSocketNotification: (type, payload) => {
-          notifications.push({payload, type});
+          notifications.push({ payload, type });
         }
       }
     });
@@ -123,11 +123,11 @@ describe("module lifecycle and UI helpers", () => {
     assert.equal(instance.currentIndex, 0);
     assert.equal(instance.currentStream, "stream1");
     assert.equal(snapshotCalls[0], "stream1");
-    assert.deepEqual(notifications[0], {payload: "stream3", type: "SNAPSHOT_STOP"});
+    assert.deepEqual(notifications[0], { payload: "stream3", type: "SNAPSHOT_STOP" });
   });
 
   it("creates and dispatches a player payload for MPlayer", () => {
-    const {definition, sandbox} = loadDefinition();
+    const { definition, sandbox } = loadDefinition();
     const notifications = [];
     sandbox.document.getElementById = () => ({
       getBoundingClientRect: () => ({
@@ -139,11 +139,11 @@ describe("module lifecycle and UI helpers", () => {
     });
 
     const instance = createInstance(definition, {
-      config: {localPlayer: "mplayer"},
+      config: { localPlayer: "mplayer" },
       props: {
         instance: "SERVER",
         sendSocketNotification: (type, payload) => {
-          notifications.push({payload, type});
+          notifications.push({ payload, type });
         },
         updatePlayPauseBtn: () => undefined
       }
@@ -153,11 +153,11 @@ describe("module lifecycle and UI helpers", () => {
     instance.sendVlcPayload(payload);
 
     assert.equal(payload.length, 1);
-    assert.deepEqual(notifications, [{payload, type: "PLAY_VLCSTREAM"}]);
+    assert.deepEqual(notifications, [{ payload, type: "PLAY_VLCSTREAM" }]);
   });
 
   it("suspend stops streams and resumed restarts rotation", () => {
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const calls = [];
     const instance = createInstance(definition, {
       config: {
@@ -167,30 +167,30 @@ describe("module lifecycle and UI helpers", () => {
       props: {
         loaded: true,
         selectStream: (_direction, clear) => {
-          calls.push({clear, fn: "selectStream"});
+          calls.push({ clear, fn: "selectStream" });
         },
         selectedStream: "stream2",
         setupStreamRotation: () => {
-          calls.push({fn: "setupStreamRotation"});
+          calls.push({ fn: "setupStreamRotation" });
         },
         stopAllStreams: (startSnapshots) => {
-          calls.push({fn: "stopAllStreams", startSnapshots});
+          calls.push({ fn: "stopAllStreams", startSnapshots });
         }
       }
     });
 
     instance.suspend();
     assert.equal(instance.suspended, true);
-    assert.deepEqual(calls[0], {fn: "stopAllStreams", startSnapshots: false});
-    assert.deepEqual(calls[1], {clear: true, fn: "selectStream"});
+    assert.deepEqual(calls[0], { fn: "stopAllStreams", startSnapshots: false });
+    assert.deepEqual(calls[1], { clear: true, fn: "selectStream" });
 
     instance.resumed();
     assert.equal(instance.suspended, false);
-    assert.deepEqual(calls[2], {fn: "setupStreamRotation"});
+    assert.deepEqual(calls[2], { fn: "setupStreamRotation" });
   });
 
   it("suspend clears the stream rotation timer", () => {
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const instance = createInstance(definition, {
       props: {
         transitionTimer: setInterval(() => undefined, 10000),
@@ -204,12 +204,12 @@ describe("module lifecycle and UI helpers", () => {
   });
 
   it("setWhepStatus toggles overlay visibility and level", () => {
-    const {definition, sandbox} = loadDefinition();
+    const { definition, sandbox } = loadDefinition();
     const rotateOverlayId = "status_";
     const streamOverlayId = "status_stream1";
     const overlayById = new Map([
-      [rotateOverlayId, {className: "", textContent: ""}],
-      [streamOverlayId, {className: "", textContent: ""}]
+      [rotateOverlayId, { className: "", textContent: "" }],
+      [streamOverlayId, { className: "", textContent: "" }]
     ]);
     const requestedIds = [];
     sandbox.document.getElementById = (id) => {

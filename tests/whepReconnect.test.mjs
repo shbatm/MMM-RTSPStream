@@ -5,8 +5,8 @@ import test from "node:test";
 import url from "node:url";
 import vm from "node:vm";
 
-const {describe, it} = test;
-const {fileURLToPath} = url;
+const { describe, it } = test;
+const { fileURLToPath } = url;
 
 const timers = [];
 
@@ -44,7 +44,7 @@ const createSandbox = () => {
     setInterval,
     setTimeout: (callback, delay) => {
       const id = `timer-${timers.length + 1}`;
-      timers.push({callback, delay, id});
+      timers.push({ callback, delay, id });
       return id;
     },
     WHEPClient: {
@@ -69,16 +69,16 @@ const loadDefinition = () => {
   const sandbox = createSandbox();
 
   vm.createContext(sandbox);
-  vm.runInContext(code, sandbox, {filename: "MMM-RTSPStream.js"});
-  vm.runInContext(whepStatusCode, sandbox, {filename: "whep-status.js"});
+  vm.runInContext(code, sandbox, { filename: "MMM-RTSPStream.js" });
+  vm.runInContext(whepStatusCode, sandbox, { filename: "whep-status.js" });
   // Mirrors the Object.assign(this, window.MMMRTSPStreamWhepStatus) done in start().
   Object.assign(sandbox.definition, sandbox.MMMRTSPStreamWhepStatus);
 
-  return {definition: sandbox.definition, sandbox};
+  return { definition: sandbox.definition, sandbox };
 };
 
 const createInstance = (definition, options = {}) => {
-  const streamDefaults = {...definition.defaults.stream1};
+  const streamDefaults = { ...definition.defaults.stream1 };
   const streamConfigOverride = options.config?.stream1 ?? {};
   const config = {
     ...definition.defaults,
@@ -108,7 +108,7 @@ const createInstance = (definition, options = {}) => {
 
 describe("WHEP reconnect logic", () => {
   it("maps known WHEP reasons to readable messages", () => {
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const instance = createInstance(definition);
 
     assert.equal(instance.getReadableWhepReason("hang-timeout"), "no media progress");
@@ -118,7 +118,7 @@ describe("WHEP reconnect logic", () => {
 
   it("schedules reconnect with backoff when stream is playing", () => {
     timers.length = 0;
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const statusUpdates = [];
     const instance = createInstance(definition, {
       config: {
@@ -136,7 +136,7 @@ describe("WHEP reconnect logic", () => {
           instance.lastRestartedStream = stream;
         },
         setWhepStatus: (stream, message, level) => {
-          statusUpdates.push({level, message, stream});
+          statusUpdates.push({ level, message, stream });
         }
       }
     });
@@ -156,7 +156,7 @@ describe("WHEP reconnect logic", () => {
 
   it("stops reconnecting when max attempts are exhausted", () => {
     timers.length = 0;
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const statusUpdates = [];
     const instance = createInstance(definition, {
       config: {
@@ -175,7 +175,7 @@ describe("WHEP reconnect logic", () => {
       },
       props: {
         setWhepStatus: (stream, message, level) => {
-          statusUpdates.push({level, message, stream});
+          statusUpdates.push({ level, message, stream });
         }
       }
     });
@@ -189,7 +189,7 @@ describe("WHEP reconnect logic", () => {
   });
 
   it("resets reconnect attempts when stream is stopped", () => {
-    const {definition} = loadDefinition();
+    const { definition } = loadDefinition();
     const instance = createInstance(definition, {
       streams: {
         stream1: {
@@ -225,7 +225,7 @@ describe("WHEP reconnect logic", () => {
   });
 
   it("playStream handles rejected startWhepSession without throwing", async () => {
-    const {definition, sandbox} = loadDefinition();
+    const { definition, sandbox } = loadDefinition();
     const surface = {
       muted: false,
       tagName: "VIDEO"

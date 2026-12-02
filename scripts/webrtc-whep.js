@@ -61,7 +61,7 @@
       throw new Error(`Invalid WHEP URL: ${whepUrl}`);
     }
 
-    const {rtcConfig = {}, audio = true, autoReconnect = true, onError = noop} = opts;
+    const { rtcConfig = {}, audio = true, autoReconnect = true, onError = noop } = opts;
 
     let reconnectAttempts = 0;
     let stopped = false;
@@ -70,9 +70,9 @@
     const connect = async () => {
       pc = new RTCPeerConnection(rtcConfig);
 
-      pc.addTransceiver("video", {direction: "recvonly"});
+      pc.addTransceiver("video", { direction: "recvonly" });
       if (audio) {
-        pc.addTransceiver("audio", {direction: "recvonly"});
+        pc.addTransceiver("audio", { direction: "recvonly" });
       }
 
       pc.addEventListener("track", (event) => {
@@ -87,7 +87,7 @@
         if (stopped) {
           return;
         }
-        const {connectionState} = pc;
+        const { connectionState } = pc;
         if (connectionState === "failed" || connectionState === "disconnected") {
           onError(`WebRTC connection ${connectionState}`);
           if (autoReconnect && reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
@@ -109,7 +109,7 @@
 
       const res = await fetch(whepUrl, {
         method: "POST",
-        headers: {"Content-Type": "application/sdp"},
+        headers: { "Content-Type": "application/sdp" },
         body: pc.localDescription.sdp
       });
 
@@ -139,8 +139,8 @@
     };
 
     await connect();
-    return {pc, stop};
+    return { pc, stop };
   };
 
-  window.WHEPClient = {start};
+  window.WHEPClient = { start };
 }

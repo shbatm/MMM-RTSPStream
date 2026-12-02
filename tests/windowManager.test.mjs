@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import createWindowManager from "../scripts/window-manager.js";
 import test from "node:test";
 
-const {describe, it} = test;
+const { describe, it } = test;
 
 const createProcess = () => {
   const handlers = new Map();
@@ -50,9 +50,9 @@ describe("window manager", () => {
       }
     });
 
-    manager.start("devilspie2", ["--debug"], {env: {}});
+    manager.start("devilspie2", ["--debug"], { env: {} });
     const [firstProcess] = processes;
-    manager.start("devilspie2", ["--debug"], {env: {}});
+    manager.start("devilspie2", ["--debug"], { env: {} });
 
     assert.equal(firstProcess.killed, true);
     assert.equal(manager.isRunning(), true);
@@ -74,7 +74,7 @@ describe("window manager", () => {
     const manager = createWindowManager({
       logger,
       setTimeout: (callback, delay) => {
-        const timer = {callback, delay};
+        const timer = { callback, delay };
         timers.push(timer);
         return timer;
       },
@@ -101,7 +101,7 @@ describe("window manager", () => {
     const commands = [];
     const logger = createLogger();
     const manager = createWindowManager({
-      environ: {DISPLAY: ":9"},
+      environ: { DISPLAY: ":9" },
       execFileAsync: (...command) => {
         commands.push(command);
       },
@@ -112,9 +112,9 @@ describe("window manager", () => {
     await manager.unhideWindow("stream;test");
 
     assert.deepEqual(commands, [
-      ["wmctrl", ["-r", "stream;test", "-b", "add,hidden"], {env: {DISPLAY: ":9"}}],
-      ["wmctrl", ["-r", "stream;test", "-b", "remove,hidden"], {env: {DISPLAY: ":9"}}],
-      ["wmctrl", ["-a", "stream;test"], {env: {DISPLAY: ":9"}}]
+      ["wmctrl", ["-r", "stream;test", "-b", "add,hidden"], { env: { DISPLAY: ":9" } }],
+      ["wmctrl", ["-r", "stream;test", "-b", "remove,hidden"], { env: { DISPLAY: ":9" } }],
+      ["wmctrl", ["-a", "stream;test"], { env: { DISPLAY: ":9" } }]
     ]);
   });
 

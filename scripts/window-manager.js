@@ -1,5 +1,5 @@
 const childProcess = require("child_process");
-const {promisify} = require("util");
+const { promisify } = require("util");
 
 const createWindowManager = function createWindowManager (configuration = {}) {
   const {
@@ -7,7 +7,7 @@ const createWindowManager = function createWindowManager (configuration = {}) {
     logger = require("logger"),
     clearTimeout: clearTimer = clearTimeout,
     setTimeout: scheduleTimer = setTimeout,
-    environ = {...process.env, DISPLAY: ":0"},
+    environ = { ...process.env, DISPLAY: ":0" },
     execFileAsync: configuredExecFileAsync,
     execFile: configuredExecFile
   } = configuration;
@@ -63,7 +63,7 @@ const createWindowManager = function createWindowManager (configuration = {}) {
 
     async hideWindow (name) {
       try {
-        await execFileAsync("wmctrl", ["-r", name, "-b", "add,hidden"], {env: environ});
+        await execFileAsync("wmctrl", ["-r", name, "-b", "add,hidden"], { env: environ });
       } catch (error) {
         logger.error(`exec error: ${error}`);
       }
@@ -71,8 +71,8 @@ const createWindowManager = function createWindowManager (configuration = {}) {
 
     async unhideWindow (name) {
       try {
-        await execFileAsync("wmctrl", ["-r", name, "-b", "remove,hidden"], {env: environ});
-        await execFileAsync("wmctrl", ["-a", name], {env: environ});
+        await execFileAsync("wmctrl", ["-r", name, "-b", "remove,hidden"], { env: environ });
+        await execFileAsync("wmctrl", ["-a", name], { env: environ });
       } catch (error) {
         logger.error(`exec error: ${error}`);
       }
