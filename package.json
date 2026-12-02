@@ -21,15 +21,15 @@
     "test:unit": "node --test tests/**/*.test.mjs"
   },
   "devDependencies": {
-    "@eslint/css": "^2.0.0",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@eslint/markdown": "^8.0.3",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "commit-and-tag-version": "^13.2.0",
-    "eslint": "^10.10.0",
-    "eslint-plugin-import-x": "^4.17.1",
-    "globals": "^17.12.0",
-    "prettier": "^3.9.6"
+    "@eslint/markdown": "^9.0.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "commit-and-tag-version": "^13.5.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-import-x": "^4.18.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1"
   },
   "repository": {
     "type": "git",
