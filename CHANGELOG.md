@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.4.0](https://github.com/shbatm/MMM-RTSPStream/compare/v4.3.1...v4.4.0) (2026-12-02)
+
+### Added
+
+* **config:** add module config schema ([2d4642a](https://github.com/shbatm/MMM-RTSPStream/commit/2d4642a4aee49f054282e6a6fe9f48be904a44d5))
+
+### Chores
+
+* convert changelog config to mjs ([030129a](https://github.com/shbatm/MMM-RTSPStream/commit/030129ab286ee507e1baccd1056b97a1ea45ff82))
+* update devDependencies ([b6fa72c](https://github.com/shbatm/MMM-RTSPStream/commit/b6fa72c9d6dfa201fba9377c64f271894b4ccd65))
+
+### Code Refactoring
+
+* adapt code base to new linter rules ([22e6aed](https://github.com/shbatm/MMM-RTSPStream/commit/22e6aed36c34c252002c9f142e6a369a870210f7))
+
 ## [4.3.1](https://github.com/shbatm/MMM-RTSPStream/compare/v4.3.0...v4.3.1) (2026-09-13)
 
 ### Fixed

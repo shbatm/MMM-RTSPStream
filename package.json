@@ -1,6 +1,6 @@
 {
   "name": "mmm-rtspstream",
-  "version": "4.3.1",
+  "version": "4.4.0",
   "type": "commonjs",
   "description": "MagicMirror² module for RTSP camera snapshots + VLC (local) or WebRTC (remote) playback",
   "keywords": [
