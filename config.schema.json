@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "initialSetup": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the configuration builder instead of starting streams"
+    },
+    "debug": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable additional logging"
+    },
+    "autoStart": {
+      "type": "boolean",
+      "default": true,
+      "description": "Start streams automatically"
+    },
+    "rotateStreams": {
+      "type": "boolean",
+      "default": false,
+      "description": "Rotate streams in a single window"
+    },
+    "rotateStreamTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 10,
+      "description": "Seconds to show each stream during rotation"
+    },
+    "showSnapWhenPaused": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show snapshots while streams are paused"
+    },
+    "localPlayer": {
+      "type": "string",
+      "enum": ["vlc", "mplayer", "webrtc"],
+      "default": "vlc",
+      "description": "Local playback method"
+    },
+    "remotePlayer": {
+      "type": "string",
+      "enum": ["none", "webrtc"],
+      "default": "none",
+      "description": "Playback method for remote browsers"
+    },
+    "remoteSnaps": {
+      "type": "boolean",
+      "default": true,
+      "description": "Continue showing snapshots in remote browser windows"
+    },
+    "moduleWidth": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 384,
+      "description": "Module width in pixels"
+    },
+    "moduleHeight": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 272,
+      "description": "Module height in pixels"
+    },
+    "moduleOffset": {
+      "description": "VLC/MPlayer pixel offset",
+      "oneOf": [
+        { "type": "integer" },
+        {
+          "type": "object",
+          "properties": {
+            "left": { "type": "integer" },
+            "top": { "type": "integer" },
+            "right": { "type": "integer" },
+            "bottom": { "type": "integer" }
+          }
+        }
+      ],
+      "default": 0
+    },
+    "shutdownDelay": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 11,
+      "description": "Seconds to wait before stopping the last stream"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1500,
+      "description": "DOM update animation speed in milliseconds"
+    },
+    "whepAutoRefresh": {
+      "type": "boolean",
+      "default": false,
+      "description": "Restart stalled WHEP feeds automatically"
+    },
+    "whepCheckInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 10000,
+      "description": "WHEP health-check interval in milliseconds"
+    },
+    "whepHangTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60000,
+      "description": "Time without progress before a WHEP feed is considered hung"
+    },
+    "whepRestartMaxAttempts": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 5,
+      "description": "Maximum reconnect attempts; 0 means unlimited"
+    },
+    "whepRestartBaseDelay": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2000,
+      "description": "Base reconnect backoff delay in milliseconds"
+    },
+    "whepRestartMaxDelay": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 30000,
+      "description": "Maximum reconnect backoff delay in milliseconds"
+    },
+    "showWhepStatusOverlay": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show WHEP connection status while reconnecting or failed"
+    },
+    "keyBindings": {
+      "type": "object",
+      "default": { "enabled": true },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MMM-KeyBindings integration"
+        }
+      },
+      "description": "MMM-KeyBindings integration settings"
+    }
+  },
+  "patternProperties": {
+    "^stream\\d+$": {
+      "$ref": "#/$defs/stream"
+    }
+  },
+  "$defs": {
+    "stream": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Stream name shown in the interface"
+        },
+        "url": { "type": "string", "description": "RTSP stream URL" },
+        "snapshotType": {
+          "type": "string",
+          "enum": ["url", "file"],
+          "default": "url",
+          "description": "Snapshot source type"
+        },
+        "snapshotUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Camera snapshot URL or file path"
+        },
+        "snapshotRefresh": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 10,
+          "description": "Snapshot refresh interval in seconds"
+        },
+        "whepUrl": {
+          "type": "string",
+          "default": "",
+          "description": "WHEP endpoint URL for WebRTC playback"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 320,
+          "description": "Stream width in pixels"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 240,
+          "description": "Stream height in pixels"
+        },
+        "absPosition": {
+          "type": "object",
+          "properties": {
+            "top": { "type": "integer" },
+            "right": { "type": "integer" },
+            "bottom": { "type": "integer" },
+            "left": { "type": "integer" }
+          },
+          "description": "Absolute VLC/MPlayer window position"
+        },
+        "muted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mute audio for VLC, MPlayer, or WebRTC playback"
+        }
+      }
+    }
+  }
+}
