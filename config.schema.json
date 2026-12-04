@@ -63,17 +63,16 @@
       "description": "Module height in pixels"
     },
     "moduleOffset": {
-      "description": "VLC/MPlayer pixel offset",
+      "description": "VLC/MPlayer pixel offset: one value for both axes or separate left and top values",
       "oneOf": [
         { "type": "integer" },
         {
           "type": "object",
           "properties": {
             "left": { "type": "integer" },
-            "top": { "type": "integer" },
-            "right": { "type": "integer" },
-            "bottom": { "type": "integer" }
-          }
+            "top": { "type": "integer" }
+          },
+          "additionalProperties": false
         }
       ],
       "default": 0
